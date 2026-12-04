@@ -5,7 +5,7 @@
 body {
     margin: 0;
     font-family: "Segoe UI", Arial, sans-serif;
-    color: #17212b;
+    color: #17201D;
     background: #ffffff;
 }
 
@@ -15,7 +15,7 @@ body {
 }
 
 .etiqueta {
-    color: #168C84;
+    color: #159A6E;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -25,8 +25,8 @@ body {
 /* Encabezado */
 .hero {
     padding: 80px 0;
-    background: linear-gradient(135deg, #E1F2EF 0%, #EDF5F6 100%);
-    border-bottom: 1px solid #D4E7E4;
+    background: linear-gradient(135deg, #E0F4E7 0%, #EDF6F0 100%);
+    border-bottom: 1px solid #D3E9DC;
 }
 
 .hero-grid {
@@ -41,7 +41,7 @@ body {
     margin-top: 12px;
     padding: 13px 18px;
     border-radius: 6px;
-    background: #177B89;
+    background: #17845F;
     color: white;
     font-weight: 700;
     text-decoration: none;
@@ -49,10 +49,10 @@ body {
 
 .asistente {
     overflow: hidden;
-    border: 1px solid #d5e2e8;
+    border: 1px solid #d5e7df;
     border-radius: 16px;
     background: #fff;
-    box-shadow: 0 16px 42px rgba(23, 50, 77, .12);
+    box-shadow: 0 16px 42px rgba(17, 62, 56, .12);
 }
 
 .asistente-cabecera {
@@ -60,7 +60,7 @@ body {
     align-items: center;
     gap: 12px;
     padding: 18px 20px;
-    background: #123F55;
+    background: #113E38;
     color: white;
 }
 
@@ -70,15 +70,15 @@ body {
     height: 42px;
     place-items: center;
     border-radius: 50%;
-    background: #90D6CB;
-    color: #123F55;
+    background: #8ED5B0;
+    color: #113E38;
     font-size: 24px;
 }
 
 .asistente-cabecera h2,
 .asistente-cabecera p { margin: 0; }
 .asistente-cabecera h2 { font-size: 20px; }
-.asistente-cabecera p { margin-top: 3px; color: #dce6ec; font-size: 13px; }
+.asistente-cabecera p { margin-top: 3px; color: #dbe8e0; font-size: 13px; }
 
 .conversacion {
     display: flex;
@@ -88,7 +88,7 @@ body {
     gap: 10px;
     overflow-y: auto;
     padding: 18px;
-    background: #fbfdfe;
+    background: #fbfefc;
 }
 
 .mensaje {
@@ -99,21 +99,21 @@ body {
     font-size: 14px;
 }
 
-.mensaje-asistente { align-self: flex-start; background: #E0F1ED; color: #123F55; }
-.mensaje-usuario { align-self: flex-end; background: #177B89; color: white; }
+.mensaje-asistente { align-self: flex-start; background: #DFF3E6; color: #113E38; }
+.mensaje-usuario { align-self: flex-end; background: #17845F; color: white; }
 
 .consulta {
     display: flex;
     gap: 8px;
     margin: 0;
     padding: 12px;
-    border-top: 1px solid #e6edf1;
+    border-top: 1px solid #e5eee9;
     background: white;
 }
 
-.consulta input { flex: 1; min-width: 0; padding: 13px; border: 1px solid #b8c4ce; border-radius: 8px; font-size: 15px; }
+.consulta input { flex: 1; min-width: 0; padding: 13px; border: 1px solid #b2c8bf; border-radius: 8px; font-size: 15px; }
 .consulta button { padding: 12px 15px; }
-.consulta .boton-voz { min-width: 48px; padding: 10px; background: #E8F3F2; color: #123F55; font-size: 20px; }
+.consulta .boton-voz { min-width: 48px; padding: 10px; background: #E7F5EB; color: #113E38; font-size: 20px; }
 .estado { margin: 0; padding: 0 16px 14px; font-size: 13px; }
 
 .contenido-dinamico {
@@ -123,19 +123,19 @@ body {
     margin-top: 22px;
 }
 
-.recomendacion { padding: 18px; border: 1px solid #dce6ec; border-radius: 10px; background: white; }
-.recomendacion h3 { margin: 0 0 8px; color: #177B89; }
-.recomendacion p { margin: 0 0 10px; color: #365E6D; }
+.recomendacion { padding: 18px; border: 1px solid #dbe8e0; border-radius: 10px; background: white; }
+.recomendacion h3 { margin: 0 0 8px; color: #17845F; }
+.recomendacion p { margin: 0 0 10px; color: #2F5A4B; }
 .recomendacion-destacada { grid-column: 1 / -1; }
-.enlace-tarjeta { color: #177B89; font-weight: 700; text-decoration: none; }
+.enlace-tarjeta { color: #17845F; font-weight: 700; text-decoration: none; }
 .recomendaciones { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 24px; }
 .recomendaciones .etiqueta { flex-basis: 100%; margin: 0; }
-.chip-recomendacion { padding: 9px 13px; border: 1px solid #bdd6df; border-radius: 20px; background: #fff; color: #123F55; font-size: 13px; }
+.chip-recomendacion { padding: 9px 13px; border: 1px solid #bcddd1; border-radius: 20px; background: #fff; color: #113E38; font-size: 13px; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
 .hero h1 {
     margin: 10px 0 18px;
-    color: #123F55;
+    color: #113E38;
     font-size: clamp(38px, 6vw, 60px);
     max-width: 760px;
 }
@@ -144,12 +144,12 @@ body {
     max-width: 700px;
     font-size: 18px;
     line-height: 1.7;
-    color: #365E6D;
+    color: #2F5A4B;
 }
 
 /* Menu de navegacion */
 .menu {
-    border-bottom: 1px solid #d8e0e7;
+    border-bottom: 1px solid #d8e5df;
     background: #ffffff;
     position: sticky;
     top: 0;
@@ -164,7 +164,7 @@ body {
 }
 
 .menu a {
-    color: #123F55;
+    color: #113E38;
     text-decoration: none;
     font-weight: 700;
     padding: 6px 2px;
@@ -172,8 +172,8 @@ body {
 }
 
 .menu a:hover {
-    color: #168C84;
-    border-bottom-color: #168C84;
+    color: #159A6E;
+    border-bottom-color: #159A6E;
 }
 
 /* Secciones generales */
@@ -184,12 +184,12 @@ body {
 
 .contenido h2,
 .seccion-inteligente h2 {
-    color: #123F55;
+    color: #113E38;
     margin: 8px 0 14px;
 }
 
 .contenido h1 {
-    color: #123F55;
+    color: #113E38;
     margin: 10px 0 14px;
 }
 
@@ -208,36 +208,36 @@ body {
 }
 
 .tarjeta {
-    border: 1px solid #dce6ec;
+    border: 1px solid #dbe8e0;
     border-radius: 10px;
     padding: 20px;
     background: #ffffff;
-    box-shadow: 0 2px 6px rgba(23, 50, 77, 0.04);
+    box-shadow: 0 2px 6px rgba(17, 62, 56, 0.04);
 }
 
 .tarjeta h3 {
     margin: 0 0 8px;
-    color: #177B89;
+    color: #17845F;
 }
 
 .tarjeta p {
     margin: 0;
     font-size: 15px;
-    color: #365E6D;
+    color: #2F5A4B;
 }
 
 /* Casos clinicos */
 .caso {
-    border: 1px solid #dce6ec;
+    border: 1px solid #dbe8e0;
     border-radius: 10px;
     padding: 22px;
     margin-top: 20px;
-    background: #fbfdfe;
+    background: #fbfefc;
 }
 
 .caso h3 {
     margin: 0 0 6px;
-    color: #123F55;
+    color: #113E38;
 }
 
 /* Equipo */
@@ -246,15 +246,15 @@ body {
 }
 
 .equipo .persona {
-    border-left: 4px solid #168C84;
+    border-left: 4px solid #159A6E;
     padding: 14px 20px;
     margin-top: 14px;
-    background: #fbfdfe;
+    background: #fbfefc;
 }
 
 .equipo h3 {
     margin: 0 0 4px;
-    color: #123F55;
+    color: #113E38;
 }
 
 /* Informacion de contacto */
@@ -264,16 +264,16 @@ body {
 
 .contacto-info div {
     padding: 10px 0;
-    border-bottom: 1px solid #eef1f4;
+    border-bottom: 1px solid #eef3f0;
 }
 
 .contacto-info strong {
-    color: #123F55;
+    color: #113E38;
 }
 
 /* Asistente inteligente */
 .seccion-inteligente {
-    background: #f5f8fa;
+    background: #f3f8f5;
 }
 
 .seccion-inteligente h2 {
@@ -284,7 +284,7 @@ body {
     max-width: 700px;
     font-size: 17px;
     line-height: 1.7;
-    color: #365E6D;
+    color: #2F5A4B;
 }
 
 .consulta {
@@ -297,7 +297,7 @@ body {
     flex: 1;
     min-width: 0;
     padding: 17px;
-    border: 1px solid #b8c4ce;
+    border: 1px solid #b2c8bf;
     border-radius: 6px;
     font-size: 16px;
 }
@@ -306,7 +306,7 @@ button {
     padding: 16px 24px;
     border: 0;
     border-radius: 6px;
-    background: #177B89;
+    background: #17845F;
     color: #fff;
     font-weight: 700;
     cursor: pointer;
@@ -319,18 +319,18 @@ button:disabled {
 
 .boton-secundario {
     margin-top: 10px;
-    background: #123F55;
+    background: #113E38;
 }
 
 .estado {
     margin-top: 18px;
-    color: #5c6975;
+    color: #5a6b64;
 }
 
 .resultado {
     margin-top: 28px;
     padding: 26px;
-    border-left: 5px solid #168C84;
+    border-left: 5px solid #159A6E;
     background: #ffffff;
     border-radius: 0 6px 6px 0;
 }
@@ -340,13 +340,13 @@ button:disabled {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: #168C84;
+    color: #159A6E;
 }
 
 .resultado h3 {
     margin: 7px 0;
     font-size: 30px;
-    color: #123F55;
+    color: #113E38;
 }
 
 .oculto {
@@ -355,22 +355,22 @@ button:disabled {
 
 /* Pie de pagina */
 footer {
-    background: #123F55;
-    color: #dce6ec;
+    background: #113E38;
+    color: #dbe8e0;
     padding: 28px 0;
     text-align: center;
     font-size: 14px;
 }
 
 footer a {
-    color: #90D6CB;
+    color: #8ED5B0;
     text-decoration: none;
 }
 
 .enlace-volver {
     display: inline-block;
     margin-top: 20px;
-    color: #177B89;
+    color: #17845F;
     font-weight: 700;
     text-decoration: none;
 }
@@ -389,7 +389,7 @@ footer a {
 .hero .consulta { margin-top: 0; padding: 12px; gap: 8px; }
 .hero .consulta input { padding: 13px; border-radius: 8px; }
 .hero .consulta button { padding: 12px 15px; }
-.hero .consulta .boton-voz { min-width: 48px; padding: 10px; background: #E8F3F2; color: #123F55; font-size: 20px; }
+.hero .consulta .boton-voz { min-width: 48px; padding: 10px; background: #E7F5EB; color: #113E38; font-size: 20px; }
 .hero .estado { margin: 0; padding: 0 16px 14px; font-size: 13px; }
 
 @media (max-width: 650px) {
