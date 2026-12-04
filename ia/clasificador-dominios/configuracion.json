@@ -1,0 +1,233 @@
+{
+  "nombre": "clasificador-dominios-clinica",
+  "version": "1.1",
+  "representacion": "binary-bag-of-words",
+  "dominios": [
+    "servicios",
+    "casos",
+    "nosotros",
+    "contacto"
+  ],
+  "entrada": 86,
+  "arquitectura": [
+    86,
+    32,
+    4
+  ],
+  "preprocesamiento": "clinica-v1",
+  "umbralCoberturaDominio": 0.8,
+  "consultasReferencia": [
+    {
+      "texto": "¿Qué servicios ofrecen en la clínica?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Hacen limpieza dental?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Ponen brackets o frenos?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Cuánto cuesta una extracción de muela?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Realizan blanqueamiento dental?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Tienen tratamiento de ortodoncia?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Hacen endodoncias o tratamiento de conducto?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Qué tratamientos dentales manejan?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Atienden a niños?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Colocan implantes dentales?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Cuál es el precio de una limpieza?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Ofrecen cirugía de muelas del juicio?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Atienden emergencias dentales?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Hacen resinas o empastes?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Sacan muelas o dientes?",
+      "dominio": "servicios"
+    },
+    {
+      "texto": "¿Puedo ver casos de éxito de la clínica?",
+      "dominio": "casos"
+    },
+    {
+      "texto": "¿Tienen fotos de antes y después?",
+      "dominio": "casos"
+    },
+    {
+      "texto": "¿Muestran casos clínicos reales?",
+      "dominio": "casos"
+    },
+    {
+      "texto": "¿Hay ejemplos de trabajos que han hecho?",
+      "dominio": "casos"
+    },
+    {
+      "texto": "Quiero ver resultados de tratamientos",
+      "dominio": "casos"
+    },
+    {
+      "texto": "¿Dónde puedo ver los casos clínicos?",
+      "dominio": "casos"
+    },
+    {
+      "texto": "¿Tienen galería de pacientes?",
+      "dominio": "casos"
+    },
+    {
+      "texto": "Me gustaría ver imágenes de tratamientos",
+      "dominio": "casos"
+    },
+    {
+      "texto": "¿Publican el antes y después de sus pacientes?",
+      "dominio": "casos"
+    },
+    {
+      "texto": "¿Hay testimonios de pacientes?",
+      "dominio": "casos"
+    },
+    {
+      "texto": "¿Tienen fotos de trabajos terminados?",
+      "dominio": "casos"
+    },
+    {
+      "texto": "Quiero ver pacientes que ya terminaron su tratamiento",
+      "dominio": "casos"
+    },
+    {
+      "texto": "¿Quiénes son ustedes?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿Quién es la doctora?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿Cuántos años de experiencia tiene la clínica?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿Cuál es la historia de la clínica?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿Quiénes forman el equipo de trabajo?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿Dónde estudió la doctora?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿Qué trayectoria tiene la clínica?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿Desde cuándo están trabajando?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "Quiero conocer al personal de la clínica",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿La doctora tiene alguna especialidad?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿Cómo se llama la dentista?",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "Cuéntenme sobre el equipo de la clínica",
+      "dominio": "nosotros"
+    },
+    {
+      "texto": "¿Cuál es su teléfono?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Dónde están ubicados?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Cuál es el horario de atención?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Tienen WhatsApp?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Cómo los contacto?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Cuál es su dirección?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Cómo llego a la clínica?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Tienen correo electrónico?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "Necesito agendar una cita, ¿cómo los contacto?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿En qué horario abren?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Están cerca de alguna estación del metro?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Me pasan su número de teléfono?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿A qué hora cierran?",
+      "dominio": "contacto"
+    },
+    {
+      "texto": "¿Cómo agendo una cita?",
+      "dominio": "contacto"
+    }
+  ]
+}

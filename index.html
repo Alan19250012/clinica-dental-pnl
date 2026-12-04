@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Dental Dra. Janet Maldonado | Inicio</title>
+    <link rel="stylesheet" href="css/estilos.css?v=unit4-chat-5">
+    <script src="js/vendor/tf.min.js"></script>
+</head>
+<body>
+
+<header class="hero">
+    <div class="contenedor hero-grid">
+        <div>
+            <p class="etiqueta">Clínica Dental</p>
+            <h1>Dra. Janet Maldonado</h1>
+            <p class="descripcion">
+                Atención dental profesional y de confianza. Conoce nuestros
+                servicios, casos clínicos y formas de contacto.
+            </p>
+            <a class="boton-enlace" href="servicios.html">Conoce nuestros servicios →</a>
+        </div>
+        <section class="asistente" aria-labelledby="tituloAsistente">
+            <div class="asistente-cabecera">
+                <span class="avatar-asistente" aria-hidden="true">✦</span>
+                <div><h2 id="tituloAsistente">Asistente virtual</h2><p>Clínica Dental Dra. Janet Maldonado</p></div>
+            </div>
+            <div id="conversacion" class="conversacion" role="log" aria-live="polite" aria-relevant="additions text">
+                <div class="mensaje mensaje-asistente">Hola, soy el asistente de la Clínica Dental Dra. Janet. ¿En qué puedo ayudarte?</div>
+            </div>
+            <form id="formularioConsulta" class="consulta">
+                <label class="solo-lectores" for="pregunta">Escribe tu consulta</label>
+                <input id="pregunta" type="text" placeholder="Escribe tu consulta…" autocomplete="off" disabled>
+                <button id="botonConsultar" type="submit" disabled>Enviar</button>
+                <button id="botonVoz" class="boton-voz" type="button" aria-label="Consultar por voz" title="Consultar por voz" disabled>🎙</button>
+            </form>
+            <p id="estado" class="estado" role="status">Cargando modelo…</p>
+        </section>
+    </div>
+</header>
+
+<nav class="menu">
+    <div class="contenedor">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="casos.html">Casos clínicos</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+    </div>
+</nav>
+
+<main>
+
+    <section class="contenido contenido-inicio">
+        <div class="contenedor">
+            <p class="etiqueta">Información de la clínica</p>
+            <h2 id="tituloDinamico">Tu salud dental en buenas manos</h2>
+            <p>
+                En la clínica de la Dra. Janet Maldonado atendemos a cada
+                paciente de forma personal. Usa el menú para conocer los
+                tratamientos que ofrecemos, revisar casos de pacientes o
+                consultar cómo contactarnos.
+            </p>
+            <div id="contenidoDinamico" class="contenido-dinamico" aria-live="polite">
+                <article class="recomendacion"><h3>Explora la clínica</h3><p>Pregunta por tratamientos, casos clínicos, el equipo o cómo agendar una cita.</p></article>
+            </div>
+            <div id="recomendaciones" class="recomendaciones oculto" aria-label="Información relacionada"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="contenedor">
+        Clínica Dental Dra. Janet Maldonado · <a href="contacto.html">Contacto</a>
+    </div>
+</footer>
+
+<script src="js/ia/preprocesar.js?v=unit4-chat-5"></script>
+<script src="js/ia/clasificador.js?v=unit4-chat-5"></script>
+<script src="js/rutas.js?v=unit4-chat-5"></script>
+<script src="js/interfaz.js?v=unit4-chat-5"></script>
+
+</body>
+</html>

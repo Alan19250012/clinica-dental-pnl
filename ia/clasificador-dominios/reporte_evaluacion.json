@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "fecha": "2026-12-03",
+  "alcance": "Verificación funcional manual en la interfaz web local con el modelo TensorFlow.js exportado.",
+  "conjunto_independiente": false,
+  "metricas_de_generalizacion": null,
+  "nota": "Las 53 consultas de configuración son referencias del clasificador, no un conjunto independiente de prueba. Por ello este reporte no presenta exactitud de generalización.",
+  "modelo": {
+    "arquitectura": [86, 32, 4],
+    "vocabulario": 86,
+    "clases": ["servicios", "casos", "nosotros", "contacto"]
+  },
+  "resumen_pruebas_funcionales": {
+    "ejecutadas": 7,
+    "aprobadas": 7,
+    "fallidas": 0,
+    "tasa_de_aprobacion_de_casos": 1.0
+  },
+  "casos": [
+    { "entrada": "¿Hacen limpieza dental?", "esperado": "servicios y recomendación de limpieza", "observado": "servicios, limpieza dental; confianza 94.6 %", "resultado": "aprobado" },
+    { "entrada": "¿Cuál es su teléfono?", "esperado": "contacto y medios de comunicación", "observado": "contacto; confianza 66.5 %", "resultado": "aprobado" },
+    { "entrada": "¿Tienen fotos de antes y después?", "esperado": "casos clínicos", "observado": "casos; confianza 65.6 %", "resultado": "aprobado" },
+    { "entrada": "¿Quién es la doctora?", "esperado": "información de la clínica", "observado": "nosotros; confianza del modelo 51.0 %, tema confirmado por respaldo léxico", "resultado": "aprobado" },
+    { "entrada": "¿Cuánto cuesta una limpieza?", "esperado": "servicios con aclaración de que no hay precios publicados", "observado": "servicios; confianza 86.0 %; se indicó contactar para cotización", "resultado": "aprobado" },
+    { "entrada": "¿Venden pizza aquí?", "esperado": "abstención fuera del dominio", "observado": "abstención; se pidió preguntar sobre la clínica", "resultado": "aprobado" },
+    { "entrada": "¿Cuánto cuesta un coche?", "esperado": "abstención ante una coincidencia ambigua", "observado": "abstención; se limpiaron las recomendaciones anteriores", "resultado": "aprobado" }
+  ],
+  "limitaciones": [
+    "Las pruebas funcionales verifican estos siete flujos; no prueban el 100 % de las formulaciones posibles.",
+    "El reconocimiento de voz depende de que el navegador lo soporte y la persona otorgue permiso al micrófono.",
+    "La clasificación es un modelo de dominio pequeño con respaldo por palabras clave; no genera respuestas abiertas ni sustituye una valoración dental."
+  ]
+}

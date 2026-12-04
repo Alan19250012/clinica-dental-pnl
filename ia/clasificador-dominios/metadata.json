@@ -1,0 +1,22 @@
+{
+  "version": "1.2",
+  "nombre": "clasificador-dominios-clinica",
+  "entrada": "pregunta",
+  "salidas": ["dominio"],
+  "dominios": ["servicios", "casos", "nosotros", "contacto"],
+  "representacion": "binary-bag-of-words",
+  "preprocesamiento": "clinica-v1",
+  "vocabulario_size": 86,
+  "modelo": {
+    "formato": "TensorFlow.js LayersModel",
+    "arquitectura": [86, 32, 4],
+    "capas": [
+      { "tipo": "Dense", "unidades": 32, "activacion": "relu" },
+      { "tipo": "Dense", "unidades": 4, "activacion": "softmax" }
+    ],
+    "archivo_arquitectura": "model.json",
+    "archivo_pesos": "weights.bin"
+  },
+  "clasificacion": "El modelo clasifica el dominio del sitio; la respuesta de contenido se selecciona desde información local de la clínica.",
+  "fecha_documentacion": "2026-12-03"
+}
