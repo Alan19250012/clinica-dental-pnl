@@ -104,16 +104,17 @@ function vectorizarPregunta(tokens) {
     return vector;
 }
 
-// Respaldo pequeño para consultas claras que el modelo reconoce con baja
-// confianza. Solo se aplica después del filtro OOD y conserva el score original.
+// Respaldo léxico para consultas claras. Se usa cuando el modelo no reconoce
+// palabras o tiene baja confianza, y permite que frases legítimas con
+// sinónimos fuera del vocabulario (consulta, turno, dolor) sí se resuelvan.
 function dominioPorIndicadores(tokens, dominioPredicho) {
     const palabras = new Set(tokens);
     const coincide = lista => lista.some(palabra => palabras.has(palabra));
     const indicadores = {
-        contacto: ["telefono", "whatsapp", "correo", "direccion", "ubicacion", "horario", "agendar", "cita", "contacto", "llegar", "abren", "cierran"],
-        casos: ["casos", "clinicos", "antes", "despues", "galeria", "imagenes", "fotos", "testimonios", "resultados"],
-        servicios: ["tratamientos", "servicios", "limpieza", "blanqueamiento", "ortodoncia", "brackets", "endodoncia", "implantes", "extraccion", "resinas", "empastes", "caries", "conducto"],
-        nosotros: ["doctora", "doctor", "quien", "quienes", "equipo", "historia", "experiencia", "especialidad", "personal", "trayectoria", "dentista"]
+        contacto: ["telefono", "whatsapp", "correo", "email", "direccion", "ubicacion", "ubicados", "horario", "hora", "agendar", "agenda", "cita", "citas", "consulta", "consultar", "turno", "reservar", "reservacion", "solicitar", "pedir", "programar", "contacto", "contactar", "llegar", "abren", "cierran", "abierto", "atencion", "urgencia", "emergencia", "dolor", "duele", "urgente", "valoracion", "revision", "chequeo", "lastime", "lastimar", "golpe", "fractura", "sangra", "hinchada", "inflamacion", "infeccion"],
+        casos: ["caso", "casos", "clinico", "clinicos", "antes", "despues", "galeria", "imagenes", "fotos", "testimonios", "resultados", "trabajos", "terminados", "exito"],
+        servicios: ["tratamiento", "tratamientos", "servicio", "servicios", "limpieza", "blanqueamiento", "blanquear", "ortodoncia", "brackets", "frenos", "endodoncia", "conducto", "implante", "implantes", "extraccion", "extraer", "sacar", "resina", "resinas", "empaste", "empastes", "caries", "corona", "protesis", "puente", "ninos", "infantil", "rehabilitacion"],
+        nosotros: ["doctora", "doctor", "dentista", "dentistas", "quien", "quienes", "equipo", "historia", "experiencia", "especialidad", "especialista", "personal", "trayectoria", "estudio", "curriculum", "nombre"]
     };
 
     // Si el modelo ya tiene apoyo suficiente, su decisión permanece intacta.
@@ -132,29 +133,40 @@ async function clasificarPregunta(texto) {
     }
 
     const procesamiento = preprocesar(texto);
-    const vector = vectorizarPregunta(procesamiento.tokensLimpios);
+    const tokens = procesamiento.tokensLimpios;
+    const vector = vectorizarPregunta(tokens);
 
-    const palabrasReconocidas = procesamiento.tokensLimpios.filter(
-        token => indiceVocabulario.has(token)
-    );
+    const palabrasReconocidas = tokens.filter(token => indiceVocabulario.has(token));
+    const palabrasDesconocidas = tokens.filter(token => !indiceVocabulario.has(token));
 
-    // Un vector de ceros produciria una prediccion enganosa. Se abstiene.
+    // Respaldo léxico: resuelve sinónimos fuera del vocabulario aunque el
+    // modelo no los conozca.
+    const respaldoGlobal = dominioPorIndicadores(tokens, null);
+
+    // Sin palabras reconocidas, se usa el respaldo léxico o se abstiene.
     if (palabrasReconocidas.length === 0) {
+        if (respaldoGlobal) {
+            return {
+                dominio: respaldoGlobal,
+                confianza: 0,
+                probabilidades: [],
+                procesamiento,
+                motivo: "clasificado",
+                criterio: "respaldo_lexico",
+                palabrasDesconocidas: tokens
+            };
+        }
         return {
             dominio: null,
             confianza: 0,
             probabilidades: [],
             procesamiento,
             motivo: "fuera_de_distribucion",
-            palabrasDesconocidas: procesamiento.tokensLimpios
+            palabrasDesconocidas: tokens
         };
     }
 
-    const tensorEntrada = tf.tensor2d(
-        [vector],
-        [1, vocabularioClinica.length]
-    );
-
+    const tensorEntrada = tf.tensor2d([vector], [1, vocabularioClinica.length]);
     let prediccion = null;
 
     try {
@@ -167,7 +179,6 @@ async function clasificarPregunta(texto) {
         }
 
         let posicionMayor = 0;
-
         for (let i = 1; i < probabilidades.length; i++) {
             if (probabilidades[i] > probabilidades[posicionMayor]) {
                 posicionMayor = i;
@@ -176,17 +187,11 @@ async function clasificarPregunta(texto) {
 
         const dominioPredicho = configuracionClinica.dominios[posicionMayor];
         const confianza = probabilidades[posicionMayor];
-        const palabrasDesconocidas = procesamiento.tokensLimpios.filter(
-            token => !indiceVocabulario.has(token)
-        );
 
-        // Si aparecen palabras fuera del vocabulario, exigimos que la consulta
-        // conserve suficiente contenido de una frase conocida del mismo
-        // dominio. Esto evita aceptar, por ejemplo, "cuanto cuesta un coche"
-        // solo porque comparte "cuanto cuesta" con preguntas de servicios.
+        // Filtro OOD por cobertura sobre las consultas de referencia.
         let coberturaReferencia = 1;
         if (palabrasDesconocidas.length > 0) {
-            const palabrasConsulta = new Set(procesamiento.tokensLimpios);
+            const palabrasConsulta = new Set(tokens);
             coberturaReferencia = Math.max(0, ...configuracionClinica.consultasReferencia
                 .filter(referencia => referencia.dominio === dominioPredicho)
                 .map(referencia => {
@@ -201,6 +206,20 @@ async function clasificarPregunta(texto) {
                 }));
 
             if (coberturaReferencia < configuracionClinica.umbralCoberturaDominio) {
+                // Antes de abstenerse, dar chance al respaldo léxico.
+                const respaldo = dominioPorIndicadores(tokens, dominioPredicho);
+                if (respaldo) {
+                    return {
+                        dominio: respaldo,
+                        confianza,
+                        probabilidades,
+                        procesamiento,
+                        motivo: "clasificado",
+                        criterio: "respaldo_lexico",
+                        palabrasDesconocidas,
+                        coberturaReferencia
+                    };
+                }
                 return {
                     dominio: null,
                     confianza,
@@ -214,7 +233,7 @@ async function clasificarPregunta(texto) {
         }
 
         const dominioRespaldo = confianza < 0.60
-            ? dominioPorIndicadores(procesamiento.tokensLimpios, dominioPredicho)
+            ? dominioPorIndicadores(tokens, dominioPredicho)
             : null;
         const dominioFinal = dominioRespaldo || dominioPredicho;
 
@@ -224,9 +243,7 @@ async function clasificarPregunta(texto) {
             probabilidades,
             procesamiento,
             motivo: "clasificado",
-            criterio: dominioRespaldo
-                ? "respaldo_lexico"
-                : "modelo",
+            criterio: dominioRespaldo ? "respaldo_lexico" : "modelo",
             palabrasDesconocidas,
             coberturaReferencia
         };
