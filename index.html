@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clínica Dental Dra. Janet Maldonado | Inicio</title>
-    <link rel="stylesheet" href="css/estilos.css?v=unit4-chat-5">
+    <link rel="stylesheet" href="css/estilos.css?v=unit4-visual-1">
     <script src="js/vendor/tf.min.js"></script>
 </head>
 <body>
 
 <header class="hero">
     <div class="contenedor hero-grid">
-        <div>
+        <div class="hero-presentacion">
             <p class="etiqueta">Clínica Dental</p>
             <h1>Dra. Janet Maldonado</h1>
             <p class="descripcion">
@@ -19,6 +19,10 @@
                 servicios, casos clínicos y formas de contacto.
             </p>
             <a class="boton-enlace" href="servicios.html">Conoce nuestros servicios →</a>
+            <figure class="foto-profesional">
+                <img src="img/profesional-odontologia.png" alt="Profesional odontológica con instrumental dental" fetchpriority="high">
+                <figcaption><strong>Una sonrisa saludable empieza con atención cercana</strong><span>Conoce el consultorio y pregunta al asistente virtual</span></figcaption>
+            </figure>
         </div>
         <section class="asistente" aria-labelledby="tituloAsistente">
             <div class="asistente-cabecera">
@@ -65,6 +69,22 @@
                 <article class="recomendacion"><h3>Explora la clínica</h3><p>Pregunta por tratamientos, casos clínicos, el equipo o cómo agendar una cita.</p></article>
             </div>
             <div id="recomendaciones" class="recomendaciones oculto" aria-label="Información relacionada"></div>
+        </div>
+    </section>
+
+    <section class="seccion-clinica">
+        <div class="contenedor clinica-grid">
+            <div class="clinica-ilustracion"><img src="img/consultorio.svg" alt="Ilustración de un consultorio dental moderno y luminoso" loading="lazy"></div>
+            <div><p class="etiqueta">Un espacio para ti</p><h2>Atención tranquila y cercana</h2><p>Te acompañamos desde tu primera consulta, explicamos cada paso y te ayudamos a elegir el cuidado adecuado para tu sonrisa.</p><a class="enlace-tarjeta" href="nosotros.html">Conoce nuestra clínica →</a></div>
+        </div>
+    </section>
+    <section class="contenido servicios-destacados">
+        <div class="contenedor"><p class="etiqueta">Cuidado integral</p><h2>Servicios para cada sonrisa</h2>
+            <div class="servicios-mini">
+                <article><img src="img/limpieza.svg" alt="Ilustración de cuidado dental" loading="lazy"><h3>Limpieza y prevención</h3></article>
+                <article><img src="img/ortodoncia.svg" alt="Ilustración de ortodoncia" loading="lazy"><h3>Ortodoncia</h3></article>
+                <article><img src="img/rehabilitacion.svg" alt="Ilustración de rehabilitación dental" loading="lazy"><h3>Rehabilitación oral</h3></article>
+            </div><a class="boton-enlace" href="servicios.html">Ver todos los servicios →</a>
         </div>
     </section>
 

@@ -385,6 +385,33 @@ footer a {
     .consulta button { padding-inline: 11px; }
 }
 
+/* Galería visual de la clínica */
+.hero { background: linear-gradient(120deg, #e4f6f5 0%, #f0f8fa 55%, #d7eeef 100%); }
+.hero-presentacion { position: relative; }
+.hero-presentacion .descripcion { max-width: 560px; }
+.foto-profesional { position: relative; width: min(100%, 480px); height: 230px; overflow: hidden; margin: 28px 0 0; border-radius: 22px; background: #287f91; box-shadow: 0 18px 42px #155a6522; }
+.foto-profesional img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
+.foto-profesional figcaption { position: absolute; inset: auto 0 0; display: grid; gap: 4px; padding: 38px 18px 16px; color: #fff; background: linear-gradient(transparent, #083d4bd9); font-size: 14px; }
+.foto-profesional figcaption span { font-size: 12px; color: #e2f5f5; }
+.seccion-clinica { padding: 68px 0; background: #f1f8f8; }
+.clinica-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 48px; }
+.clinica-grid h2 { color: #123f55; font-size: clamp(28px, 4vw, 40px); margin: 8px 0; }
+.clinica-grid p:not(.etiqueta) { color: #42636c; line-height: 1.7; }
+.clinica-ilustracion img { width: 100%; display: block; border-radius: 24px; box-shadow: 0 16px 42px #164d551c; }
+.servicios-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 28px 0; }
+.servicios-mini article { padding: 14px; border: 1px solid #d8e9ea; border-radius: 16px; background: #fff; }
+.servicios-mini img { display: block; width: 100%; border-radius: 12px; }
+.servicios-mini h3 { margin: 10px 4px 4px; color: #15566a; font-size: 16px; }
+.servicios-banner { display: block; width: 100%; max-height: 310px; object-fit: cover; border-radius: 22px; margin: 24px 0; }
+.tarjeta { overflow: hidden; padding: 0 0 20px; }
+.tarjeta h3, .tarjeta p { margin-left: 20px; margin-right: 20px; }
+.icono-servicio { width: 100%; aspect-ratio: 1.55; object-fit: cover; display: block; margin-bottom: 17px; background: #e6f6f5; }
+.equipo-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.equipo-grid .persona { margin: 0; padding: 0; overflow: hidden; border: 1px solid #d6e9e9; border-left: 4px solid #168c84; border-radius: 16px; background: #fff; }
+.equipo-grid .persona img { width: 100%; height: 220px; object-fit: cover; display: block; }
+.equipo-grid .persona > div, .equipo-grid .persona h3, .equipo-grid .persona p { margin: 15px 18px; }
+@media (max-width: 700px) { .clinica-grid { grid-template-columns: 1fr; gap: 26px; } .foto-profesional { height: 210px; } .servicios-mini { grid-template-columns: 1fr; } .servicios-mini img { max-height: 200px; object-fit: cover; } .equipo-grid { grid-template-columns: 1fr; } }
+
 /* Ajustes finales del chat integrado en el encabezado. */
 .hero .consulta { margin-top: 0; padding: 12px; gap: 8px; }
 .hero .consulta input { padding: 13px; border-radius: 8px; }
